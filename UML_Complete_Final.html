@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UML – Package, Class & Deployment Diagrams</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Lexend:wght@600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0f0f1a;font-family:'Lexend',sans-serif;color:#e8e0d0;}
+
+/* NAV */
+.hero{background:linear-gradient(135deg,#1a1a2e,#16213e);padding:20px 28px;border-bottom:2px solid #c9a84c;display:flex;align-items:center;gap:14px;}
+.hero-icon{font-size:28px;}
+.hero h1{font-size:17px;font-weight:800;color:#fff;letter-spacing:.5px;}
+.hero p{font-size:11px;color:#888;margin-top:2px;}
+
+.tabs{background:#13131f;border-bottom:2px solid #2a2a3e;display:flex;padding:0 12px;gap:4px;overflow-x:auto;}
+.tab{padding:11px 18px;font-size:11.5px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;color:#666;transition:.2s;white-space:nowrap;}
+.tab.active{color:#c9a84c;border-bottom-color:#c9a84c;}
+.tab:hover:not(.active){color:#aaa;}
+
+.subtabs{background:#1a1a2e;border-bottom:1px solid #2a2a3e;display:flex;padding:0 20px;gap:0;}
+.stab{padding:8px 16px;font-size:11px;font-weight:700;cursor:pointer;color:#555;border-bottom:2px solid transparent;transition:.15s;margin-bottom:-1px;}
+.stab.active{color:#7ba7c9;border-bottom-color:#7ba7c9;}
+
+.page{display:none;}
+.page.active{display:block;}
+.subpage{display:none;padding:22px 20px;max-width:1400px;margin:0 auto;}
+.subpage.active{display:block;}
+
+/* SECTION LABEL */
+.sec-label{display:inline-flex;align-items:center;gap:8px;background:#c9a84c;color:#1a1a2e;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:2px;margin-bottom:10px;}
+.note{background:#1e1e32;border-left:3px solid #c9a84c;padding:10px 14px;font-size:12px;color:#aaa;line-height:1.8;margin-bottom:16px;border-radius:0 4px 4px 0;}
+.note strong{color:#e8e0d0;}
+.note code{background:#0f0f1a;padding:1px 5px;border-radius:3px;font-family:'JetBrains Mono';font-size:11px;color:#c9a84c;}
+
+/* SVG CANVAS */
+.canvas{background:#13131f;border:1px solid #2a2a3e;border-radius:6px;padding:16px;margin-bottom:28px;overflow-x:auto;}
+.canvas svg{display:block;font-family:'JetBrains Mono',monospace;}
+
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:14px;background:#1a1a2e;border:1px solid #2a2a3e;border-radius:4px;padding:12px 16px;margin-top:8px;}
+.leg{display:flex;align-items:center;gap:7px;font-size:11px;color:#888;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-icon">📐</div>
+  <div>
+    <h1>UML Diagrams – Package · Class · Deployment</h1>
+    <p>3 hệ thống · Biểu đồ Gói · Biểu đồ Lớp · Biểu đồ Triển Khai</p>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="swMain('tc')" id="tab-tc">🎓 Đăng Ký Tín Chỉ</div>
+  <div class="tab" onclick="swMain('tv')" id="tab-tv">📚 Quản Lý Thư Viện</div>
+  <div class="tab" onclick="swMain('bs')" id="tab-bs">🛒 Bán Sách Online</div>
+</div>
+
+<!-- ============================================================
+     TÍN CHỈ
+     ============================================================ -->
+<div class="page active" id="tc">
+  <div class="subtabs">
+    <div class="stab active" onclick="swSub('tc','pkg')" id="tc-tab-pkg">📦 Biểu Đồ Gói</div>
+    <div class="stab" onclick="swSub('tc','cls')" id="tc-tab-cls">🔷 Biểu Đồ Lớp</div>
+    <div class="stab" onclick="swSub('tc','dep')" id="tc-tab-dep">🖥️ Biểu Đồ Triển Khai</div>
+  </div>
+
+  <!-- PACKAGE -->
+  <div class="subpage active" id="tc-pkg">
+    <div style="padding-top:8px;"></div>
+    <div class="sec-label">📦 Biểu Đồ Gói – Đăng Ký Tín Chỉ</div>
+    <div class="note">
+      <strong>Biểu đồ Gói</strong> = hộp lớn có tab nhỏ góc trên trái, bên trong chứa các <strong>lớp</strong>. Gói <code>model</code> chỉ chứa dữ liệu, <code>service</code> xử lý nghiệp vụ, <code>repository</code> thao tác DB — tách biệt rõ ràng.
+    </div>
+    <div class="canvas">
+      <svg width="1060" height="360" viewBox="0 0 1060 360">
+        <defs>
+          <marker id="dep0" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#888" stroke-width="1.3"/></marker>
+        </defs>
+
+        <!-- PKG model -->
+        <rect x="10" y="30" width="230" height="300" fill="#1e1e32" stroke="#c9a84c" stroke-width="1.5"/>
+        <rect x="10" y="8" width="80" height="24" fill="#c9a84c" rx="2"/>
+        <text x="50" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">model</text>
+        <!-- SinhVien -->
+        <rect x="24" y="44" width="202" height="78" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="24" y="44" width="202" height="22" fill="#c9a84c"/>
+        <text x="125" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">SinhVien</text>
+        <text x="30" y="78" font-size="10" fill="#bbb">- maSV: String</text>
+        <text x="30" y="91" font-size="10" fill="#bbb">- hoTen: String  - soTinChiMax: int</text>
+        <line x1="24" y1="99" x2="226" y2="99" stroke="#555" stroke-width="1"/>
+        <text x="30" y="112" font-size="10" fill="#7ba7c9">+ xemLichHoc(): List</text>
+        <!-- MonHoc -->
+        <rect x="24" y="134" width="202" height="76" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="24" y="134" width="202" height="22" fill="#c9a84c"/>
+        <text x="125" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">MonHoc</text>
+        <text x="30" y="168" font-size="10" fill="#bbb">- maMH: String  - tenMH: String</text>
+        <text x="30" y="181" font-size="10" fill="#bbb">- soTinChi: int</text>
+        <line x1="24" y1="189" x2="226" y2="189" stroke="#555" stroke-width="1"/>
+        <text x="30" y="201" font-size="10" fill="#7ba7c9">+ isAvailable(): boolean</text>
+        <!-- DangKy -->
+        <rect x="24" y="222" width="202" height="90" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="24" y="222" width="202" height="22" fill="#c9a84c"/>
+        <text x="125" y="237" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">DangKy</text>
+        <text x="30" y="258" font-size="10" fill="#bbb">- maDK: String  - ngayDK: Date</text>
+        <text x="30" y="271" font-size="10" fill="#bbb">- hocKy: String</text>
+        <line x1="24" y1="279" x2="226" y2="279" stroke="#555" stroke-width="1"/>
+        <text x="30" y="292" font-size="10" fill="#7ba7c9">+ huy(): void</text>
+        <text x="30" y="305" font-size="10" fill="#7ba7c9">+ xacNhan(): void</text>
+
+        <!-- PKG controller -->
+        <rect x="270" y="30" width="220" height="240" fill="#1e2a3a" stroke="#7ba7c9" stroke-width="1.5"/>
+        <rect x="270" y="8" width="95" height="24" fill="#7ba7c9" rx="2"/>
+        <text x="317" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">controller</text>
+        <!-- DangKyController -->
+        <rect x="284" y="44" width="192" height="85" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="284" y="44" width="192" height="22" fill="#3a5a7a"/>
+        <text x="380" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">DangKyController</text>
+        <line x1="284" y1="66" x2="476" y2="66" stroke="#555" stroke-width="1"/>
+        <text x="290" y="79" font-size="10" fill="#7ba7c9">+ dangKyMon(): void</text>
+        <text x="290" y="92" font-size="10" fill="#7ba7c9">+ huyDangKy(): void</text>
+        <text x="290" y="105" font-size="10" fill="#7ba7c9">+ xemLich(): List</text>
+        <text x="290" y="121" font-size="10" fill="#bbb">«no attributes»</text>
+        <!-- MonHocController -->
+        <rect x="284" y="145" width="192" height="75" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="284" y="145" width="192" height="22" fill="#3a5a7a"/>
+        <text x="380" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">MonHocController</text>
+        <line x1="284" y1="167" x2="476" y2="167" stroke="#555" stroke-width="1"/>
+        <text x="290" y="180" font-size="10" fill="#7ba7c9">+ themMon(): void</text>
+        <text x="290" y="193" font-size="10" fill="#7ba7c9">+ xoaMon(): void</text>
+        <text x="290" y="209" font-size="10" fill="#bbb">«no attributes»</text>
+
+        <!-- PKG service -->
+        <rect x="520" y="30" width="220" height="240" fill="#1e321e" stroke="#7db87d" stroke-width="1.5"/>
+        <rect x="520" y="8" width="72" height="24" fill="#7db87d" rx="2"/>
+        <text x="556" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">service</text>
+        <!-- DangKyService -->
+        <rect x="534" y="44" width="192" height="90" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="534" y="44" width="192" height="22" fill="#3a7a3a"/>
+        <text x="630" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">DangKyService</text>
+        <line x1="534" y1="66" x2="726" y2="66" stroke="#555" stroke-width="1"/>
+        <text x="540" y="79" font-size="10" fill="#7db87d">+ kiemTraTrungLich()</text>
+        <text x="540" y="92" font-size="10" fill="#7db87d">+ tinhHocPhi(): double</text>
+        <text x="540" y="105" font-size="10" fill="#7db87d">+ xacNhan(): void</text>
+        <text x="540" y="121" font-size="10" fill="#bbb">«no attributes»</text>
+        <!-- HocPhiService -->
+        <rect x="534" y="148" width="192" height="75" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="534" y="148" width="192" height="22" fill="#3a7a3a"/>
+        <text x="630" y="163" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">HocPhiService</text>
+        <line x1="534" y1="170" x2="726" y2="170" stroke="#555" stroke-width="1"/>
+        <text x="540" y="183" font-size="10" fill="#7db87d">+ tinh(): double</text>
+        <text x="540" y="196" font-size="10" fill="#7db87d">+ xuatHoaDon(): void</text>
+        <text x="540" y="212" font-size="10" fill="#bbb">«no attributes»</text>
+
+        <!-- PKG repository -->
+        <rect x="770" y="30" width="270" height="240" fill="#321e1e" stroke="#d89090" stroke-width="1.5"/>
+        <rect x="770" y="8" width="95" height="24" fill="#d89090" rx="2"/>
+        <text x="817" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">repository</text>
+        <!-- SinhVienRepository -->
+        <rect x="784" y="44" width="242" height="80" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="784" y="44" width="242" height="22" fill="#7a3a3a"/>
+        <text x="905" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">SinhVienRepository</text>
+        <line x1="784" y1="66" x2="1026" y2="66" stroke="#555" stroke-width="1"/>
+        <text x="790" y="79" font-size="10" fill="#d89090">+ findByMaSV(): SinhVien</text>
+        <text x="790" y="92" font-size="10" fill="#d89090">+ save(): void</text>
+        <text x="790" y="108" font-size="10" fill="#bbb">«no attributes»</text>
+        <!-- MonHocRepository -->
+        <rect x="784" y="140" width="242" height="80" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="784" y="140" width="242" height="22" fill="#7a3a3a"/>
+        <text x="905" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">MonHocRepository</text>
+        <line x1="784" y1="162" x2="1026" y2="162" stroke="#555" stroke-width="1"/>
+        <text x="790" y="175" font-size="10" fill="#d89090">+ findAll(): List</text>
+        <text x="790" y="188" font-size="10" fill="#d89090">+ save(): void</text>
+        <text x="790" y="204" font-size="10" fill="#bbb">«no attributes»</text>
+
+        <!-- ARROWS between packages -->
+        <!-- ctrl «use» model -->
+        <line x1="270" y1="155" x2="242" y2="155" stroke="#888" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#dep0)"/>
+        <text x="246" y="150" font-size="10" fill="#666">«use»</text>
+        <!-- ctrl «use» svc -->
+        <line x1="490" y1="155" x2="520" y2="155" stroke="#888" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#dep0)"/>
+        <text x="494" y="150" font-size="10" fill="#666">«use»</text>
+        <!-- svc «use» model -->
+        <line x1="520" y1="175" x2="242" y2="220" stroke="#888" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#dep0)"/>
+        <!-- svc «use» repo -->
+        <line x1="740" y1="155" x2="770" y2="155" stroke="#888" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#dep0)"/>
+        <text x="744" y="150" font-size="10" fill="#666">«use»</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- CLASS -->
+  <div class="subpage" id="tc-cls">
+    <div style="padding-top:8px;"></div>
+    <div class="sec-label">🔷 Biểu Đồ Lớp – Đăng Ký Tín Chỉ</div>
+    <div class="note">
+      <strong>△ Generalization:</strong> NguoiDung (abstract) → SinhVien &amp; GiangVien kế thừa &nbsp;|&nbsp;
+      <strong>◇ Aggregation:</strong> LopHoc ◇→ SinhVien &nbsp;|&nbsp;
+      <strong>◆ Composition:</strong> DangKy ◆→ KetQua &nbsp;|&nbsp;
+      <strong>→ Association:</strong> SinhVien → DangKy · DangKy ↔ MonHoc
+    </div>
+    <div class="canvas">
+      <svg width="1060" height="560" viewBox="0 0 1060 560">
+        <defs>
+          <marker id="tc-open" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L11,5 L0,10" fill="none" stroke="#aaa" stroke-width="1.4"/></marker>
+          <marker id="tc-gen" markerWidth="14" markerHeight="12" refX="13" refY="6" orient="auto"><path d="M0,0 L13,6 L0,12 Z" fill="#0f0f1a" stroke="#aaa" stroke-width="1.4"/></marker>
+          <marker id="tc-dw" markerWidth="16" markerHeight="12" refX="0" refY="6" orient="auto"><polygon points="0,6 7,0 14,6 7,12" fill="#0f0f1a" stroke="#aaa" stroke-width="1.4"/></marker>
+          <marker id="tc-db" markerWidth="16" markerHeight="12" refX="0" refY="6" orient="auto"><polygon points="0,6 7,0 14,6 7,12" fill="#aaa" stroke="#aaa" stroke-width="1.4"/></marker>
+        </defs>
+
+        <!-- NguoiDung (abstract) — top center -->
+        <rect x="390" y="10" width="220" height="110" fill="#13131f" stroke="#c9a84c" stroke-width="1.8"/>
+        <rect x="390" y="10" width="220" height="32" fill="#c9a84c"/>
+        <text x="500" y="24" text-anchor="middle" font-size="10" font-style="italic" fill="#666">«abstract»</text>
+        <text x="500" y="38" text-anchor="middle" font-size="12" font-weight="700" font-style="italic" fill="#1a1a2e">NguoiDung</text>
+        <text x="396" y="58" font-size="10" fill="#bbb">- maNguoiDung: String</text>
+        <text x="396" y="71" font-size="10" fill="#bbb">- email: String</text>
+        <text x="396" y="84" font-size="10" fill="#bbb">- matKhau: String</text>
+        <line x1="390" y1="91" x2="610" y2="91" stroke="#555" stroke-width="1"/>
+        <text x="396" y="104" font-size="10" fill="#7ba7c9">+ dangNhap(): boolean</text>
+
+        <!-- SinhVien — left -->
+        <rect x="50" y="190" width="215" height="130" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="50" y="190" width="215" height="24" fill="#c9a84c"/>
+        <text x="157" y="207" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">SinhVien</text>
+        <text x="58" y="228" font-size="10" fill="#bbb">- maSV: String</text>
+        <text x="58" y="241" font-size="10" fill="#bbb">- hoTen: String</text>
+        <text x="58" y="254" font-size="10" fill="#bbb">- lop: String  - soTinChiMax: int</text>
+        <line x1="50" y1="262" x2="265" y2="262" stroke="#555" stroke-width="1"/>
+        <text x="58" y="275" font-size="10" fill="#7ba7c9">+ xemLichHoc(): List</text>
+        <text x="58" y="288" font-size="10" fill="#7ba7c9">+ xemKetQua(): List</text>
+
+        <!-- GiangVien — right -->
+        <rect x="790" y="190" width="215" height="130" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="790" y="190" width="215" height="24" fill="#c9a84c"/>
+        <text x="897" y="207" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">GiangVien</text>
+        <text x="798" y="228" font-size="10" fill="#bbb">- maGV: String</text>
+        <text x="798" y="241" font-size="10" fill="#bbb">- hoTen: String</text>
+        <text x="798" y="254" font-size="10" fill="#bbb">- boMon: String  - hocVi: String</text>
+        <line x1="790" y1="262" x2="1005" y2="262" stroke="#555" stroke-width="1"/>
+        <text x="798" y="275" font-size="10" fill="#7ba7c9">+ nhapDiem(): void</text>
+        <text x="798" y="288" font-size="10" fill="#7ba7c9">+ xemLopDay(): List</text>
+
+        <!-- LopHoc — bottom left -->
+        <rect x="20" y="400" width="195" height="110" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="20" y="400" width="195" height="24" fill="#7db87d"/>
+        <text x="117" y="417" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">LopHoc</text>
+        <text x="28" y="438" font-size="10" fill="#bbb">- maLop: String</text>
+        <text x="28" y="451" font-size="10" fill="#bbb">- siSo: int  - phong: String</text>
+        <line x1="20" y1="459" x2="215" y2="459" stroke="#555" stroke-width="1"/>
+        <text x="28" y="472" font-size="10" fill="#7ba7c9">+ getDanhSach(): List</text>
+        <text x="28" y="485" font-size="10" fill="#7ba7c9">+ addSV(): void</text>
+
+        <!-- DangKy — center bottom -->
+        <rect x="390" y="360" width="225" height="120" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="390" y="360" width="225" height="24" fill="#7db87d"/>
+        <text x="502" y="377" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">DangKy</text>
+        <text x="398" y="398" font-size="10" fill="#bbb">- maDK: String  - ngayDK: Date</text>
+        <text x="398" y="411" font-size="10" fill="#bbb">- hocKy: String  - trangThai: String</text>
+        <line x1="390" y1="419" x2="615" y2="419" stroke="#555" stroke-width="1"/>
+        <text x="398" y="432" font-size="10" fill="#7ba7c9">+ huy(): void</text>
+        <text x="398" y="445" font-size="10" fill="#7ba7c9">+ xacNhan(): void</text>
+        <text x="398" y="458" font-size="10" fill="#7ba7c9">+ kiemTraTrung(): boolean</text>
+
+        <!-- MonHoc — right bottom -->
+        <rect x="760" y="360" width="225" height="120" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="760" y="360" width="225" height="24" fill="#c9a84c"/>
+        <text x="872" y="377" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">MonHoc</text>
+        <text x="768" y="398" font-size="10" fill="#bbb">- maMH: String  - tenMH: String</text>
+        <text x="768" y="411" font-size="10" fill="#bbb">- soTinChi: int  - monTienQuyet: String</text>
+        <line x1="760" y1="419" x2="985" y2="419" stroke="#555" stroke-width="1"/>
+        <text x="768" y="432" font-size="10" fill="#7ba7c9">+ getSlot(): int</text>
+        <text x="768" y="445" font-size="10" fill="#7ba7c9">+ isAvailable(): boolean</text>
+
+        <!-- KetQua — below DangKy -->
+        <rect x="390" y="510" width="225" height="90" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="390" y="510" width="225" height="24" fill="#d89090"/>
+        <text x="502" y="527" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">KetQua</text>
+        <text x="398" y="548" font-size="10" fill="#bbb">- diem: float</text>
+        <text x="398" y="561" font-size="10" fill="#bbb">- xepLoai: String  - hocKy: String</text>
+        <line x1="390" y1="569" x2="615" y2="569" stroke="#555" stroke-width="1"/>
+        <text x="398" y="582" font-size="10" fill="#7ba7c9">+ tinhXepLoai(): String</text>
+
+        <!-- RELATIONS -->
+        <!-- SinhVien extends NguoiDung -->
+        <line x1="210" y1="190" x2="440" y2="120" stroke="#aaa" stroke-width="1.4" marker-end="url(#tc-gen)"/>
+        <text x="270" y="152" font-size="10" fill="#666">«extends»</text>
+        <!-- GiangVien extends NguoiDung -->
+        <line x1="840" y1="190" x2="610" y2="120" stroke="#aaa" stroke-width="1.4" marker-end="url(#tc-gen)"/>
+        <text x="682" y="152" font-size="10" fill="#666">«extends»</text>
+        <!-- SinhVien → DangKy -->
+        <line x1="230" y1="320" x2="410" y2="360" stroke="#aaa" stroke-width="1.4" marker-end="url(#tc-open)"/>
+        <text x="232" y="346" font-size="10" fill="#c9a84c">1</text>
+        <text x="395" y="358" font-size="10" fill="#c9a84c">0..*</text>
+        <!-- LopHoc ◇→ SinhVien -->
+        <line x1="155" y1="400" x2="157" y2="320" stroke="#aaa" stroke-width="1.4" marker-start="url(#tc-dw)" marker-end="url(#tc-open)"/>
+        <text x="162" y="380" font-size="10" fill="#c9a84c">1</text>
+        <text x="162" y="320" font-size="10" fill="#c9a84c">1..*</text>
+        <!-- DangKy → MonHoc -->
+        <line x1="615" y1="420" x2="760" y2="420" stroke="#aaa" stroke-width="1.4" marker-end="url(#tc-open)"/>
+        <text x="620" y="414" font-size="10" fill="#c9a84c">1..*</text>
+        <text x="720" y="414" font-size="10" fill="#c9a84c">1..*</text>
+        <!-- DangKy ◆→ KetQua -->
+        <line x1="502" y1="480" x2="502" y2="510" stroke="#aaa" stroke-width="1.4" marker-start="url(#tc-db)" marker-end="url(#tc-open)"/>
+        <text x="510" y="497" font-size="10" fill="#c9a84c">1</text>
+        <text x="510" y="512" font-size="10" fill="#c9a84c">0..1</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <div class="leg"><svg width="46" height="14"><line x1="0" y1="7" x2="34" y2="7" stroke="#aaa" stroke-width="1.4"/><path d="M26,3 L36,7 L26,11" fill="none" stroke="#aaa" stroke-width="1.4"/></svg>Association</div>
+      <div class="leg"><svg width="52" height="14"><polygon points="0,7 6,1 12,7 6,13" fill="#0f0f1a" stroke="#aaa" stroke-width="1.4"/><line x1="12" y1="7" x2="46" y2="7" stroke="#aaa" stroke-width="1.4"/><path d="M37,3 L47,7 L37,11" fill="none" stroke="#aaa" stroke-width="1.4"/></svg>Aggregation ◇</div>
+      <div class="leg"><svg width="52" height="14"><polygon points="0,7 6,1 12,7 6,13" fill="#aaa" stroke="#aaa" stroke-width="1.4"/><line x1="12" y1="7" x2="46" y2="7" stroke="#aaa" stroke-width="1.4"/><path d="M37,3 L47,7 L37,11" fill="none" stroke="#aaa" stroke-width="1.4"/></svg>Composition ◆</div>
+      <div class="leg"><svg width="52" height="14"><line x1="0" y1="7" x2="40" y2="7" stroke="#aaa" stroke-width="1.4"/><polygon points="32,2 44,7 32,12" fill="#0f0f1a" stroke="#aaa" stroke-width="1.4"/></svg>Generalization △</div>
+    </div>
+  </div>
+
+  <!-- DEPLOYMENT -->
+  <div class="subpage" id="tc-dep">
+    <div style="padding-top:8px;"></div>
+    <div class="sec-label">🖥️ Biểu Đồ Triển Khai – Đăng Ký Tín Chỉ</div>
+    <div class="note">
+      Hệ thống trường học nội bộ — triển khai theo mô hình <strong>3 tầng</strong>: Client → Web Server (Spring MVC) → Database Server. GiangVien &amp; SinhVien truy cập qua <strong>Web Browser / Mobile App</strong>. Máy chủ ứng dụng chạy <code>TomcatServer</code>, CSDL dùng <code>MySQL</code>.
+    </div>
+    <div class="canvas">
+      <svg width="900" height="460" viewBox="0 0 900 460">
+        <defs>
+          <marker id="dep-arr" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#888" stroke-width="1.3"/></marker>
+        </defs>
+
+        <!-- Node: SinhVien Client -->
+        <rect x="20" y="50" width="160" height="130" fill="#1e2a3a" stroke="#7ba7c9" stroke-width="2" rx="4"/>
+        <rect x="20" y="50" width="160" height="30" fill="#3a5a7a" rx="4"/>
+        <text x="100" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">«device»</text>
+        <text x="100" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#7ba7c9">SinhVien PC</text>
+        <!-- component -->
+        <rect x="35" y="92" width="130" height="26" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="110" y="88" width="14" height="10" fill="#555"/>
+        <rect x="107" y="94" width="20" height="8" fill="#555"/>
+        <text x="100" y="109" text-anchor="middle" font-size="10" fill="#bbb">«component»</text>
+        <text x="100" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7ba7c9">Web Browser</text>
+        <rect x="35" y="130" width="130" height="36" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="100" y="146" text-anchor="middle" font-size="10" fill="#bbb">«artifact»</text>
+        <text x="100" y="159" text-anchor="middle" font-size="10" fill="#7db87d">dangky-client.js</text>
+
+        <!-- Node: GiangVien Client -->
+        <rect x="20" y="220" width="160" height="130" fill="#1e2a3a" stroke="#7ba7c9" stroke-width="2" rx="4"/>
+        <rect x="20" y="220" width="160" height="30" fill="#3a5a7a" rx="4"/>
+        <text x="100" y="233" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">«device»</text>
+        <text x="100" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#7ba7c9">GiangVien PC</text>
+        <rect x="35" y="262" width="130" height="26" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="100" y="279" text-anchor="middle" font-size="10" fill="#bbb">«component»</text>
+        <text x="100" y="291" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7ba7c9">Web Browser</text>
+        <rect x="35" y="300" width="130" height="36" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="100" y="316" text-anchor="middle" font-size="10" fill="#bbb">«artifact»</text>
+        <text x="100" y="329" text-anchor="middle" font-size="10" fill="#7db87d">giaovien-portal.js</text>
+
+        <!-- Node: Web App Server -->
+        <rect x="310" y="40" width="260" height="340" fill="#1e321e" stroke="#7db87d" stroke-width="2" rx="4"/>
+        <rect x="310" y="40" width="260" height="30" fill="#3a7a3a" rx="4"/>
+        <text x="440" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">«executionEnvironment»</text>
+        <text x="440" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#7db87d">TomcatServer : 8080</text>
+        <!-- components inside -->
+        <rect x="326" y="82" width="228" height="32" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="440" y="96" text-anchor="middle" font-size="10" fill="#bbb">«artifact»</text>
+        <text x="440" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7db87d">DangKyTinChi.war</text>
+        <rect x="326" y="126" width="228" height="56" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="440" y="140" text-anchor="middle" font-size="10" fill="#bbb">«component»</text>
+        <text x="440" y="153" text-anchor="middle" font-size="11" font-weight="700" fill="#7ba7c9">DangKyController</text>
+        <text x="440" y="165" text-anchor="middle" font-size="10" fill="#aaa">MonHocController</text>
+        <text x="440" y="177" text-anchor="middle" font-size="10" fill="#aaa">SinhVienController</text>
+        <rect x="326" y="194" width="228" height="56" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="440" y="208" text-anchor="middle" font-size="10" fill="#bbb">«component»</text>
+        <text x="440" y="221" text-anchor="middle" font-size="11" font-weight="700" fill="#7db87d">DangKyService</text>
+        <text x="440" y="233" text-anchor="middle" font-size="10" fill="#aaa">HocPhiService</text>
+        <text x="440" y="245" text-anchor="middle" font-size="10" fill="#aaa">MonHocService</text>
+        <rect x="326" y="262" width="228" height="44" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="440" y="276" text-anchor="middle" font-size="10" fill="#bbb">«component»</text>
+        <text x="440" y="289" text-anchor="middle" font-size="11" font-weight="700" fill="#d89090">SinhVienRepository</text>
+        <text x="440" y="301" text-anchor="middle" font-size="10" fill="#aaa">MonHocRepository · DangKyRepo</text>
+        <!-- JPA note -->
+        <rect x="326" y="318" width="228" height="48" fill="#1e2a3a" stroke="#7ba7c9" stroke-width="1" rx="3"/>
+        <text x="440" y="333" text-anchor="middle" font-size="10" fill="#888">«executionEnvironment»</text>
+        <text x="440" y="346" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7ba7c9">JPA / Hibernate ORM</text>
+        <text x="440" y="360" text-anchor="middle" font-size="10" fill="#666">Spring Data JPA</text>
+
+        <!-- Node: Database Server -->
+        <rect x="690" y="120" width="195" height="220" fill="#321e1e" stroke="#d89090" stroke-width="2" rx="4"/>
+        <rect x="690" y="120" width="195" height="30" fill="#7a3a3a" rx="4"/>
+        <text x="787" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">«device»</text>
+        <text x="787" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#d89090">Database Server</text>
+        <rect x="706" y="162" width="163" height="56" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="787" y="176" text-anchor="middle" font-size="10" fill="#bbb">«executionEnvironment»</text>
+        <text x="787" y="189" text-anchor="middle" font-size="11" font-weight="700" fill="#d89090">MySQL 8.0</text>
+        <text x="787" y="203" text-anchor="middle" font-size="10" fill="#666">Port: 3306</text>
+        <rect x="706" y="230" width="163" height="26" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="787" y="244" text-anchor="middle" font-size="10" fill="#bbb">«artifact»</text>
+        <text x="787" y="257" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d89090">dangky_db</text>
+        <rect x="706" y="268" width="163" height="56" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="787" y="282" text-anchor="middle" font-size="10" fill="#bbb">Tables:</text>
+        <text x="787" y="295" text-anchor="middle" font-size="10" fill="#aaa">sinhvien · monhoc</text>
+        <text x="787" y="308" text-anchor="middle" font-size="10" fill="#aaa">dangky · ketqua</text>
+        <text x="787" y="321" text-anchor="middle" font-size="10" fill="#aaa">lophoc · hocphi</text>
+
+        <!-- Connections -->
+        <!-- SinhVien → Tomcat (HTTP) -->
+        <line x1="180" y1="115" x2="310" y2="185" stroke="#7ba7c9" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#dep-arr)"/>
+        <text x="200" y="148" font-size="10" fill="#7ba7c9">HTTP/HTTPS</text>
+        <!-- GiangVien → Tomcat (HTTP) -->
+        <line x1="180" y1="290" x2="310" y2="270" stroke="#7ba7c9" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#dep-arr)"/>
+        <text x="195" y="283" font-size="10" fill="#7ba7c9">HTTP/HTTPS</text>
+        <!-- Tomcat → DB -->
+        <line x1="570" y1="230" x2="690" y2="230" stroke="#d89090" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#dep-arr)"/>
+        <text x="590" y="222" font-size="10" fill="#d89090">JDBC</text>
+
+        <!-- Labels -->
+        <text x="100" y="400" text-anchor="middle" font-size="11" fill="#666">Client Layer</text>
+        <text x="440" y="400" text-anchor="middle" font-size="11" fill="#666">Application Layer</text>
+        <text x="787" y="400" text-anchor="middle" font-size="11" fill="#666">Data Layer</text>
+        <line x1="20" y1="410" x2="880" y2="410" stroke="#2a2a3e" stroke-width="1" stroke-dasharray="4,4"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     THƯ VIỆN
+     ============================================================ -->
+<div class="page" id="tv">
+  <div class="subtabs">
+    <div class="stab active" onclick="swSub('tv','pkg')" id="tv-tab-pkg">📦 Biểu Đồ Gói</div>
+    <div class="stab" onclick="swSub('tv','cls')" id="tv-tab-cls">🔷 Biểu Đồ Lớp</div>
+    <div class="stab" onclick="swSub('tv','dep')" id="tv-tab-dep">🖥️ Biểu Đồ Triển Khai</div>
+  </div>
+
+  <!-- PACKAGE TV -->
+  <div class="subpage active" id="tv-pkg">
+    <div style="padding-top:8px;"></div>
+    <div class="sec-label">📦 Biểu Đồ Gói – Quản Lý Thư Viện</div>
+    <div class="note">
+      Thư viện nội bộ — không cần gói <code>api</code> riêng. Gói <code>service</code> chứa <strong>MuonSachService</strong> &amp; <strong>TinhPhatService</strong> tách biệt để khi đổi quy tắc tính phạt chỉ sửa 1 lớp.
+    </div>
+    <div class="canvas">
+      <svg width="1060" height="360" viewBox="0 0 1060 360">
+        <defs>
+          <marker id="dep1" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#888" stroke-width="1.3"/></marker>
+        </defs>
+
+        <!-- model -->
+        <rect x="10" y="30" width="230" height="320" fill="#1e1e32" stroke="#c9a84c" stroke-width="1.5"/>
+        <rect x="10" y="8" width="80" height="24" fill="#c9a84c" rx="2"/>
+        <text x="50" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">model</text>
+        <!-- Sach -->
+        <rect x="24" y="44" width="202" height="66" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="24" y="44" width="202" height="22" fill="#c9a84c"/>
+        <text x="125" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">Sach</text>
+        <text x="30" y="79" font-size="10" fill="#bbb">- maSach: String  - tenSach: String</text>
+        <text x="30" y="92" font-size="10" fill="#bbb">- soLuong: int</text>
+        <line x1="24" y1="98" x2="226" y2="98" stroke="#555" stroke-width="1"/>
+        <text x="30" y="110" font-size="10" fill="#7ba7c9">+ isAvailable(): boolean</text>
+        <!-- DocGia -->
+        <rect x="24" y="124" width="202" height="66" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="24" y="124" width="202" height="22" fill="#c9a84c"/>
+        <text x="125" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">DocGia</text>
+        <text x="30" y="158" font-size="10" fill="#bbb">- maThe: String  - hoTen: String</text>
+        <text x="30" y="171" font-size="10" fill="#bbb">- hanThe: Date</text>
+        <line x1="24" y1="178" x2="226" y2="178" stroke="#555" stroke-width="1"/>
+        <text x="30" y="190" font-size="10" fill="#7ba7c9">+ isConHan(): boolean</text>
+        <!-- PhieuMuon -->
+        <rect x="24" y="204" width="202" height="66" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="24" y="204" width="202" height="22" fill="#c9a84c"/>
+        <text x="125" y="219" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">PhieuMuon</text>
+        <text x="30" y="238" font-size="10" fill="#bbb">- maPM: String  - ngayMuon: Date</text>
+        <text x="30" y="251" font-size="10" fill="#bbb">- ngayHanTra: Date</text>
+        <line x1="24" y1="258" x2="226" y2="258" stroke="#555" stroke-width="1"/>
+        <text x="30" y="270" font-size="10" fill="#7ba7c9">+ isQuaHan(): boolean</text>
+        <!-- PhieuPhat -->
+        <rect x="24" y="284" width="202" height="54" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="24" y="284" width="202" height="22" fill="#c9a84c"/>
+        <text x="125" y="299" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">PhieuPhat</text>
+        <text x="30" y="318" font-size="10" fill="#bbb">- soTien: double</text>
+        <line x1="24" y1="324" x2="226" y2="324" stroke="#555" stroke-width="1"/>
+        <text x="30" y="336" font-size="10" fill="#7ba7c9">+ thanhToan(): void</text>
+
+        <!-- controller -->
+        <rect x="265" y="30" width="220" height="280" fill="#1e2a3a" stroke="#7ba7c9" stroke-width="1.5"/>
+        <rect x="265" y="8" width="95" height="24" fill="#7ba7c9" rx="2"/>
+        <text x="312" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">controller</text>
+        <rect x="279" y="44" width="192" height="70" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="279" y="44" width="192" height="22" fill="#3a5a7a"/>
+        <text x="375" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">SachController</text>
+        <line x1="279" y1="66" x2="471" y2="66" stroke="#555" stroke-width="1"/>
+        <text x="285" y="79" font-size="10" fill="#7ba7c9">+ themSach(): void</text>
+        <text x="285" y="92" font-size="10" fill="#7ba7c9">+ timKiem(): List</text>
+        <text x="285" y="108" font-size="10" fill="#bbb">«no attributes»</text>
+        <rect x="279" y="126" width="192" height="70" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="279" y="126" width="192" height="22" fill="#3a5a7a"/>
+        <text x="375" y="141" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">MuonTraController</text>
+        <line x1="279" y1="148" x2="471" y2="148" stroke="#555" stroke-width="1"/>
+        <text x="285" y="161" font-size="10" fill="#7ba7c9">+ muonSach(): void</text>
+        <text x="285" y="174" font-size="10" fill="#7ba7c9">+ traSach(): void</text>
+        <text x="285" y="190" font-size="10" fill="#bbb">«no attributes»</text>
+        <rect x="279" y="208" width="192" height="68" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="279" y="208" width="192" height="22" fill="#3a5a7a"/>
+        <text x="375" y="223" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">DocGiaController</text>
+        <line x1="279" y1="230" x2="471" y2="230" stroke="#555" stroke-width="1"/>
+        <text x="285" y="243" font-size="10" fill="#7ba7c9">+ taoThe(): void</text>
+        <text x="285" y="256" font-size="10" fill="#7ba7c9">+ xemLichSu(): List</text>
+        <text x="285" y="272" font-size="10" fill="#bbb">«no attributes»</text>
+
+        <!-- service -->
+        <rect x="510" y="30" width="220" height="280" fill="#1e321e" stroke="#7db87d" stroke-width="1.5"/>
+        <rect x="510" y="8" width="72" height="24" fill="#7db87d" rx="2"/>
+        <text x="546" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">service</text>
+        <rect x="524" y="44" width="192" height="90" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="524" y="44" width="192" height="22" fill="#3a7a3a"/>
+        <text x="620" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">MuonSachService</text>
+        <line x1="524" y1="66" x2="716" y2="66" stroke="#555" stroke-width="1"/>
+        <text x="530" y="79" font-size="10" fill="#7db87d">+ kiemTraConSach(): bool</text>
+        <text x="530" y="92" font-size="10" fill="#7db87d">+ taoPhieuMuon(): void</text>
+        <text x="530" y="105" font-size="10" fill="#7db87d">+ xacNhanTra(): void</text>
+        <text x="530" y="121" font-size="10" fill="#bbb">«no attributes»</text>
+        <rect x="524" y="148" width="192" height="78" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="524" y="148" width="192" height="22" fill="#3a7a3a"/>
+        <text x="620" y="163" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">TinhPhatService</text>
+        <line x1="524" y1="170" x2="716" y2="170" stroke="#555" stroke-width="1"/>
+        <text x="530" y="183" font-size="10" fill="#7db87d">+ tinhSoNgayTre(): int</text>
+        <text x="530" y="196" font-size="10" fill="#7db87d">+ tinhTienPhat(): double</text>
+        <text x="530" y="212" font-size="10" fill="#bbb">«no attributes»</text>
+
+        <!-- repository -->
+        <rect x="755" y="30" width="290" height="280" fill="#321e1e" stroke="#d89090" stroke-width="1.5"/>
+        <rect x="755" y="8" width="95" height="24" fill="#d89090" rx="2"/>
+        <text x="802" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">repository</text>
+        <rect x="769" y="44" width="262" height="70" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="769" y="44" width="262" height="22" fill="#7a3a3a"/>
+        <text x="900" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">SachRepository</text>
+        <line x1="769" y1="66" x2="1031" y2="66" stroke="#555" stroke-width="1"/>
+        <text x="775" y="79" font-size="10" fill="#d89090">+ findByTen(): List</text>
+        <text x="775" y="92" font-size="10" fill="#d89090">+ save(): void</text>
+        <text x="775" y="108" font-size="10" fill="#bbb">«no attributes»</text>
+        <rect x="769" y="126" width="262" height="70" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="769" y="126" width="262" height="22" fill="#7a3a3a"/>
+        <text x="900" y="141" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">DocGiaRepository</text>
+        <line x1="769" y1="148" x2="1031" y2="148" stroke="#555" stroke-width="1"/>
+        <text x="775" y="161" font-size="10" fill="#d89090">+ findByMaThe(): DocGia</text>
+        <text x="775" y="174" font-size="10" fill="#d89090">+ save(): void</text>
+        <text x="775" y="190" font-size="10" fill="#bbb">«no attributes»</text>
+        <rect x="769" y="208" width="262" height="88" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="769" y="208" width="262" height="22" fill="#7a3a3a"/>
+        <text x="900" y="223" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">PhieuMuonRepository</text>
+        <line x1="769" y1="230" x2="1031" y2="230" stroke="#555" stroke-width="1"/>
+        <text x="775" y="243" font-size="10" fill="#d89090">+ findQuaHan(): List</text>
+        <text x="775" y="256" font-size="10" fill="#d89090">+ findByDocGia(): List</text>
+        <text x="775" y="269" font-size="10" fill="#d89090">+ save(): void</text>
+        <text x="775" y="285" font-size="10" fill="#bbb">«no attributes»</text>
+
+        <!-- Arrows -->
+        <line x1="265" y1="160" x2="242" y2="160" stroke="#888" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#dep1)"/>
+        <text x="244" y="155" font-size="10" fill="#666">«use»</text>
+        <line x1="485" y1="145" x2="510" y2="145" stroke="#888" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#dep1)"/>
+        <text x="488" y="140" font-size="10" fill="#666">«use»</text>
+        <line x1="510" y1="170" x2="242" y2="200" stroke="#888" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#dep1)"/>
+        <line x1="730" y1="145" x2="755" y2="145" stroke="#888" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#dep1)"/>
+        <text x="733" y="140" font-size="10" fill="#666">«use»</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- CLASS TV -->
+  <div class="subpage" id="tv-cls">
+    <div style="padding-top:8px;"></div>
+    <div class="sec-label">🔷 Biểu Đồ Lớp – Quản Lý Thư Viện</div>
+    <div class="note">
+      <strong>◆ Composition:</strong> PhieuMuon ◆→ ChiTietMuon &amp; PhieuPhat &nbsp;|&nbsp;
+      <strong>◇ Aggregation:</strong> DanhMucSach ◇→ Sach &nbsp;|&nbsp;
+      <strong>→ Association:</strong> TacGia ↔ Sach · DocGia → PhieuMuon
+    </div>
+    <div class="canvas">
+      <svg width="1060" height="520" viewBox="0 0 1060 520">
+        <defs>
+          <marker id="tv-open" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L11,5 L0,10" fill="none" stroke="#aaa" stroke-width="1.4"/></marker>
+          <marker id="tv-dw" markerWidth="16" markerHeight="12" refX="0" refY="6" orient="auto"><polygon points="0,6 7,0 14,6 7,12" fill="#0f0f1a" stroke="#aaa" stroke-width="1.4"/></marker>
+          <marker id="tv-db" markerWidth="16" markerHeight="12" refX="0" refY="6" orient="auto"><polygon points="0,6 7,0 14,6 7,12" fill="#aaa" stroke="#aaa" stroke-width="1.4"/></marker>
+        </defs>
+
+        <!-- TacGia -->
+        <rect x="10" y="10" width="195" height="100" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="10" y="10" width="195" height="24" fill="#c9a84c"/>
+        <text x="107" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">TacGia</text>
+        <text x="18" y="48" font-size="10" fill="#bbb">- maTG: String</text>
+        <text x="18" y="61" font-size="10" fill="#bbb">- hoTen: String  - quocGia: String</text>
+        <line x1="10" y1="68" x2="205" y2="68" stroke="#555" stroke-width="1"/>
+        <text x="18" y="81" font-size="10" fill="#7ba7c9">+ getDanhSachSach(): List</text>
+        <text x="18" y="94" font-size="10" fill="#7ba7c9">+ getThongTin(): String</text>
+
+        <!-- DanhMucSach -->
+        <rect x="10" y="180" width="195" height="100" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="10" y="180" width="195" height="24" fill="#7db87d"/>
+        <text x="107" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">DanhMucSach</text>
+        <text x="18" y="218" font-size="10" fill="#bbb">- maDM: String  - tenDM: String</text>
+        <text x="18" y="231" font-size="10" fill="#bbb">- moTa: String</text>
+        <line x1="10" y1="238" x2="205" y2="238" stroke="#555" stroke-width="1"/>
+        <text x="18" y="251" font-size="10" fill="#7ba7c9">+ getSachTheoLoai(): List</text>
+        <text x="18" y="264" font-size="10" fill="#7ba7c9">+ soLuongSach(): int</text>
+
+        <!-- Sach -->
+        <rect x="280" y="80" width="210" height="130" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="280" y="80" width="210" height="24" fill="#c9a84c"/>
+        <text x="385" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">Sach</text>
+        <text x="288" y="118" font-size="10" fill="#bbb">- maSach: String</text>
+        <text x="288" y="131" font-size="10" fill="#bbb">- tenSach: String  - soLuong: int</text>
+        <text x="288" y="144" font-size="10" fill="#bbb">- namXuatBan: int  - viTri: String</text>
+        <line x1="280" y1="151" x2="490" y2="151" stroke="#555" stroke-width="1"/>
+        <text x="288" y="164" font-size="10" fill="#7ba7c9">+ isAvailable(): boolean</text>
+        <text x="288" y="177" font-size="10" fill="#7ba7c9">+ giamSoLuong(): void</text>
+        <text x="288" y="190" font-size="10" fill="#7ba7c9">+ tangSoLuong(): void</text>
+
+        <!-- DocGia -->
+        <rect x="620" y="10" width="210" height="130" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="620" y="10" width="210" height="24" fill="#c9a84c"/>
+        <text x="725" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">DocGia</text>
+        <text x="628" y="48" font-size="10" fill="#bbb">- maThe: String  - hoTen: String</text>
+        <text x="628" y="61" font-size="10" fill="#bbb">- ngaySinh: Date  - soCMND: String</text>
+        <text x="628" y="74" font-size="10" fill="#bbb">- hanThe: Date</text>
+        <line x1="620" y1="81" x2="830" y2="81" stroke="#555" stroke-width="1"/>
+        <text x="628" y="94" font-size="10" fill="#7ba7c9">+ isConHan(): boolean</text>
+        <text x="628" y="107" font-size="10" fill="#7ba7c9">+ getLichSuMuon(): List</text>
+        <text x="628" y="120" font-size="10" fill="#7ba7c9">+ giaHanThe(): void</text>
+
+        <!-- PhieuMuon -->
+        <rect x="570" y="230" width="225" height="130" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="570" y="230" width="225" height="24" fill="#7db87d"/>
+        <text x="682" y="247" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">PhieuMuon</text>
+        <text x="578" y="268" font-size="10" fill="#bbb">- maPM: String</text>
+        <text x="578" y="281" font-size="10" fill="#bbb">- ngayMuon: Date  - ngayHanTra: Date</text>
+        <text x="578" y="294" font-size="10" fill="#bbb">- trangThai: String  - ngayTra: Date</text>
+        <line x1="570" y1="301" x2="795" y2="301" stroke="#555" stroke-width="1"/>
+        <text x="578" y="314" font-size="10" fill="#7ba7c9">+ isQuaHan(): boolean</text>
+        <text x="578" y="327" font-size="10" fill="#7ba7c9">+ tra(): void</text>
+        <text x="578" y="340" font-size="10" fill="#7ba7c9">+ gia_han(): void</text>
+
+        <!-- ChiTietMuon -->
+        <rect x="260" y="390" width="215" height="100" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="260" y="390" width="215" height="24" fill="#d89090"/>
+        <text x="367" y="407" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">ChiTietMuon</text>
+        <text x="268" y="428" font-size="10" fill="#bbb">- soLuongMuon: int</text>
+        <text x="268" y="441" font-size="10" fill="#bbb">- tinhTrang: String  - ghiChu: String</text>
+        <line x1="260" y1="448" x2="475" y2="448" stroke="#555" stroke-width="1"/>
+        <text x="268" y="461" font-size="10" fill="#7ba7c9">+ kiemTraTinhTrang(): void</text>
+        <text x="268" y="474" font-size="10" fill="#7ba7c9">+ capNhatTinhTrang(): void</text>
+
+        <!-- PhieuPhat -->
+        <rect x="820" y="350" width="210" height="100" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="820" y="350" width="210" height="24" fill="#d89090"/>
+        <text x="925" y="367" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">PhieuPhat</text>
+        <text x="828" y="388" font-size="10" fill="#bbb">- maPP: String  - soTien: double</text>
+        <text x="828" y="401" font-size="10" fill="#bbb">- ngayPhat: Date  - lyDo: String</text>
+        <line x1="820" y1="408" x2="1030" y2="408" stroke="#555" stroke-width="1"/>
+        <text x="828" y="421" font-size="10" fill="#7ba7c9">+ thanhToan(): void</text>
+        <text x="828" y="434" font-size="10" fill="#7ba7c9">+ kiemTraDaTT(): boolean</text>
+
+        <!-- RELATIONS -->
+        <!-- TacGia → Sach -->
+        <line x1="205" y1="60" x2="280" y2="130" stroke="#aaa" stroke-width="1.4" marker-end="url(#tv-open)"/>
+        <text x="206" y="95" font-size="10" fill="#c9a84c">1..*</text>
+        <text x="260" y="128" font-size="10" fill="#c9a84c">1..*</text>
+        <!-- DanhMuc ◇→ Sach -->
+        <line x1="205" y1="238" x2="280" y2="190" stroke="#aaa" stroke-width="1.4" marker-start="url(#tv-dw)" marker-end="url(#tv-open)"/>
+        <text x="207" y="225" font-size="10" fill="#c9a84c">1</text>
+        <text x="260" y="188" font-size="10" fill="#c9a84c">0..*</text>
+        <!-- DocGia → PhieuMuon -->
+        <line x1="725" y1="140" x2="690" y2="230" stroke="#aaa" stroke-width="1.4" marker-end="url(#tv-open)"/>
+        <text x="730" y="185" font-size="10" fill="#c9a84c">1</text>
+        <text x="694" y="228" font-size="10" fill="#c9a84c">0..*</text>
+        <!-- Sach → PhieuMuon -->
+        <line x1="460" y1="170" x2="600" y2="265" stroke="#aaa" stroke-width="1.4" marker-end="url(#tv-open)"/>
+        <text x="462" y="215" font-size="10" fill="#c9a84c">1..*</text>
+        <text x="580" y="263" font-size="10" fill="#c9a84c">1..*</text>
+        <!-- PhieuMuon ◆→ ChiTietMuon -->
+        <line x1="615" y1="360" x2="430" y2="390" stroke="#aaa" stroke-width="1.4" marker-start="url(#tv-db)" marker-end="url(#tv-open)"/>
+        <text x="603" y="357" font-size="10" fill="#c9a84c">1</text>
+        <text x="432" y="387" font-size="10" fill="#c9a84c">1..*</text>
+        <!-- PhieuMuon ◆→ PhieuPhat -->
+        <line x1="770" y1="360" x2="840" y2="350" stroke="#aaa" stroke-width="1.4" marker-start="url(#tv-db)" marker-end="url(#tv-open)"/>
+        <text x="766" y="356" font-size="10" fill="#c9a84c">1</text>
+        <text x="842" y="347" font-size="10" fill="#c9a84c">0..1</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <div class="leg"><svg width="46" height="14"><line x1="0" y1="7" x2="34" y2="7" stroke="#aaa" stroke-width="1.4"/><path d="M26,3 L36,7 L26,11" fill="none" stroke="#aaa" stroke-width="1.4"/></svg>Association</div>
+      <div class="leg"><svg width="52" height="14"><polygon points="0,7 6,1 12,7 6,13" fill="#0f0f1a" stroke="#aaa" stroke-width="1.4"/><line x1="12" y1="7" x2="46" y2="7" stroke="#aaa" stroke-width="1.4"/><path d="M37,3 L47,7 L37,11" fill="none" stroke="#aaa" stroke-width="1.4"/></svg>Aggregation ◇</div>
+      <div class="leg"><svg width="52" height="14"><polygon points="0,7 6,1 12,7 6,13" fill="#aaa" stroke="#aaa" stroke-width="1.4"/><line x1="12" y1="7" x2="46" y2="7" stroke="#aaa" stroke-width="1.4"/><path d="M37,3 L47,7 L37,11" fill="none" stroke="#aaa" stroke-width="1.4"/></svg>Composition ◆</div>
+    </div>
+  </div>
+
+  <!-- DEPLOYMENT TV -->
+  <div class="subpage" id="tv-dep">
+    <div style="padding-top:8px;"></div>
+    <div class="sec-label">🖥️ Biểu Đồ Triển Khai – Quản Lý Thư Viện</div>
+    <div class="note">
+      Hệ thống nội bộ thư viện — triển khai <strong>2 tầng</strong> đơn giản: Client (máy thủ thư) → App+DB Server. Không cần tách riêng DB nếu quy mô nhỏ. Giao tiếp qua <strong>LAN</strong> nội bộ.
+    </div>
+    <div class="canvas">
+      <svg width="900" height="400" viewBox="0 0 900 400">
+        <defs>
+          <marker id="dep-arr2" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#888" stroke-width="1.3"/></marker>
+        </defs>
+
+        <!-- Thu Thu PC -->
+        <rect x="20" y="60" width="170" height="130" fill="#1e2a3a" stroke="#7ba7c9" stroke-width="2" rx="4"/>
+        <rect x="20" y="60" width="170" height="30" fill="#3a5a7a" rx="4"/>
+        <text x="105" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">«device»</text>
+        <text x="105" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#7ba7c9">Thu Thư PC</text>
+        <rect x="36" y="102" width="138" height="26" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="105" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7ba7c9">Desktop App</text>
+        <rect x="36" y="140" width="138" height="40" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="105" y="155" text-anchor="middle" font-size="10" fill="#bbb">«artifact»</text>
+        <text x="105" y="168" text-anchor="middle" font-size="10" fill="#7db87d">thuvien-client.jar</text>
+
+        <!-- Doc Gia PC -->
+        <rect x="20" y="240" width="170" height="110" fill="#1e2a3a" stroke="#7ba7c9" stroke-width="2" rx="4"/>
+        <rect x="20" y="240" width="170" height="30" fill="#3a5a7a" rx="4"/>
+        <text x="105" y="253" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">«device»</text>
+        <text x="105" y="266" text-anchor="middle" font-size="11" font-weight="700" fill="#7ba7c9">DocGia Kiosk</text>
+        <rect x="36" y="282" width="138" height="26" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="105" y="300" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7ba7c9">Kiosk Browser</text>
+        <rect x="36" y="320" width="138" height="24" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="105" y="336" text-anchor="middle" font-size="10" fill="#7db87d">tracuu.html</text>
+
+        <!-- App Server -->
+        <rect x="290" y="30" width="280" height="310" fill="#1e321e" stroke="#7db87d" stroke-width="2" rx="4"/>
+        <rect x="290" y="30" width="280" height="30" fill="#3a7a3a" rx="4"/>
+        <text x="430" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">«server»  Library App Server</text>
+        <rect x="306" y="72" width="248" height="34" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="430" y="86" text-anchor="middle" font-size="10" fill="#bbb">«executionEnvironment»</text>
+        <text x="430" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7db87d">Spring Boot : 8080</text>
+        <rect x="306" y="118" width="248" height="56" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="430" y="132" text-anchor="middle" font-size="10" fill="#bbb">«component»</text>
+        <text x="430" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#7ba7c9">SachController</text>
+        <text x="430" y="158" text-anchor="middle" font-size="10" fill="#aaa">MuonTraController · DocGiaController</text>
+        <rect x="306" y="186" width="248" height="56" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="430" y="200" text-anchor="middle" font-size="10" fill="#bbb">«component»</text>
+        <text x="430" y="213" text-anchor="middle" font-size="11" font-weight="700" fill="#7db87d">MuonSachService</text>
+        <text x="430" y="226" text-anchor="middle" font-size="10" fill="#aaa">TinhPhatService</text>
+        <rect x="306" y="254" width="248" height="44" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="430" y="268" text-anchor="middle" font-size="10" fill="#bbb">«component»</text>
+        <text x="430" y="281" text-anchor="middle" font-size="11" font-weight="700" fill="#d89090">SachRepo · DocGiaRepo</text>
+        <text x="430" y="294" text-anchor="middle" font-size="10" fill="#aaa">PhieuMuonRepo</text>
+        <!-- DB inside server -->
+        <rect x="306" y="310" width="248" height="20" fill="#321e1e" stroke="#d89090" stroke-width="1"/>
+        <text x="430" y="324" text-anchor="middle" font-size="10" font-weight="700" fill="#d89090">H2 / MySQL — thuvien_db</text>
+
+        <!-- Printer -->
+        <rect x="690" y="100" width="180" height="110" fill="#1e1e32" stroke="#c9a84c" stroke-width="2" rx="4"/>
+        <rect x="690" y="100" width="180" height="30" fill="#555" rx="4"/>
+        <text x="780" y="113" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">«device»</text>
+        <text x="780" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#c9a84c">Network Printer</text>
+        <rect x="706" y="142" width="148" height="26" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="780" y="160" text-anchor="middle" font-size="10" fill="#bbb">In Phiếu Mượn/Phạt</text>
+        <rect x="706" y="180" width="148" height="22" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="780" y="196" text-anchor="middle" font-size="10" fill="#c9a84c">PDF / Print Protocol</text>
+
+        <!-- Connections -->
+        <line x1="190" y1="125" x2="290" y2="180" stroke="#7ba7c9" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#dep-arr2)"/>
+        <text x="202" y="158" font-size="10" fill="#7ba7c9">LAN TCP/IP</text>
+        <line x1="190" y1="290" x2="290" y2="260" stroke="#7ba7c9" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#dep-arr2)"/>
+        <text x="198" y="280" font-size="10" fill="#7ba7c9">LAN TCP/IP</text>
+        <line x1="570" y1="170" x2="690" y2="155" stroke="#c9a84c" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#dep-arr2)"/>
+        <text x="590" y="157" font-size="10" fill="#c9a84c">LAN Print</text>
+
+        <text x="105" y="380" text-anchor="middle" font-size="11" fill="#666">Client Layer</text>
+        <text x="430" y="380" text-anchor="middle" font-size="11" fill="#666">Application + Data Layer</text>
+        <text x="780" y="380" text-anchor="middle" font-size="11" fill="#666">Peripheral</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     BÁN SÁCH ONLINE
+     ============================================================ -->
+<div class="page" id="bs">
+  <div class="subtabs">
+    <div class="stab active" onclick="swSub('bs','pkg')" id="bs-tab-pkg">📦 Biểu Đồ Gói</div>
+    <div class="stab" onclick="swSub('bs','cls')" id="bs-tab-cls">🔷 Biểu Đồ Lớp</div>
+    <div class="stab" onclick="swSub('bs','dep')" id="bs-tab-dep">🖥️ Biểu Đồ Triển Khai</div>
+  </div>
+
+  <!-- PACKAGE BS -->
+  <div class="subpage active" id="bs-pkg">
+    <div style="padding-top:8px;"></div>
+    <div class="sec-label">📦 Biểu Đồ Gói – Bán Sách Online (SOA)</div>
+    <div class="note">
+      <strong>SOA thêm gói <code>dto</code></strong>: thay vì trả thẳng entity từ DB lên frontend (lộ thông tin nhạy cảm), ta bọc trong DTO. <code>BookDTO</code> không chứa <em>costPrice</em> dù entity Book có — bảo mật &amp; tách tầng chuẩn.
+    </div>
+    <div class="canvas">
+      <svg width="1250" height="400" viewBox="0 0 1250 400">
+        <defs>
+          <marker id="dep2" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#888" stroke-width="1.3"/></marker>
+        </defs>
+
+        <!-- model -->
+        <rect x="10" y="30" width="205" height="340" fill="#1e1e32" stroke="#c9a84c" stroke-width="1.5"/>
+        <rect x="10" y="8" width="115" height="24" fill="#c9a84c" rx="2"/>
+        <text x="67" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">model / entity</text>
+        <rect x="24" y="44" width="177" height="88" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="24" y="44" width="177" height="22" fill="#c9a84c"/>
+        <text x="112" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">Book</text>
+        <text x="30" y="78" font-size="10" fill="#bbb">- bookId: Long  - title: String</text>
+        <text x="30" y="91" font-size="10" fill="#bbb">- price: double  - stock: int</text>
+        <line x1="24" y1="97" x2="201" y2="97" stroke="#555" stroke-width="1"/>
+        <text x="30" y="109" font-size="10" fill="#7ba7c9">+ isInStock(): boolean</text>
+        <text x="30" y="122" font-size="10" fill="#7ba7c9">+ reduceStock(): void</text>
+
+        <rect x="24" y="144" width="177" height="86" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="24" y="144" width="177" height="22" fill="#c9a84c"/>
+        <text x="112" y="159" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">Order</text>
+        <text x="30" y="178" font-size="10" fill="#bbb">- orderId: Long</text>
+        <text x="30" y="191" font-size="10" fill="#bbb">- totalAmount: double  - status: String</text>
+        <line x1="24" y1="198" x2="201" y2="198" stroke="#555" stroke-width="1"/>
+        <text x="30" y="210" font-size="10" fill="#7ba7c9">+ cancel(): void</text>
+        <text x="30" y="223" font-size="10" fill="#7ba7c9">+ calcTotal(): double</text>
+
+        <rect x="24" y="242" width="177" height="80" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="24" y="242" width="177" height="22" fill="#c9a84c"/>
+        <text x="112" y="257" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">User</text>
+        <text x="30" y="276" font-size="10" fill="#bbb">- userId: Long  - email: String</text>
+        <text x="30" y="289" font-size="10" fill="#bbb">- role: String</text>
+        <line x1="24" y1="295" x2="201" y2="295" stroke="#555" stroke-width="1"/>
+        <text x="30" y="307" font-size="10" fill="#7ba7c9">+ login(): boolean</text>
+        <text x="30" y="320" font-size="10" fill="#7ba7c9">+ getOrders(): List</text>
+
+        <!-- api -->
+        <rect x="240" y="30" width="210" height="240" fill="#1e2a3a" stroke="#7ba7c9" stroke-width="1.5"/>
+        <rect x="240" y="8" width="90" height="24" fill="#7ba7c9" rx="2"/>
+        <text x="285" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">api (REST)</text>
+        <rect x="254" y="44" width="182" height="60" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="254" y="44" width="182" height="22" fill="#3a5a7a"/>
+        <text x="345" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">BookController</text>
+        <line x1="254" y1="66" x2="436" y2="66" stroke="#555" stroke-width="1"/>
+        <text x="260" y="79" font-size="10" fill="#7ba7c9">+ getBooks(): List</text>
+        <text x="260" y="92" font-size="10" fill="#7ba7c9">+ search(): List</text>
+        <text x="260" y="105" font-size="10" fill="#bbb">«no attributes»</text>
+        <rect x="254" y="116" width="182" height="60" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="254" y="116" width="182" height="22" fill="#3a5a7a"/>
+        <text x="345" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">OrderController</text>
+        <line x1="254" y1="138" x2="436" y2="138" stroke="#555" stroke-width="1"/>
+        <text x="260" y="151" font-size="10" fill="#7ba7c9">+ createOrder(): Order</text>
+        <text x="260" y="164" font-size="10" fill="#7ba7c9">+ cancel(): void</text>
+        <text x="260" y="177" font-size="10" fill="#bbb">«no attributes»</text>
+        <rect x="254" y="188" width="182" height="54" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="254" y="188" width="182" height="22" fill="#3a5a7a"/>
+        <text x="345" y="203" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">CartController</text>
+        <line x1="254" y1="210" x2="436" y2="210" stroke="#555" stroke-width="1"/>
+        <text x="260" y="223" font-size="10" fill="#7ba7c9">+ addItem(): void</text>
+        <text x="260" y="236" font-size="10" fill="#bbb">«no attributes»</text>
+
+        <!-- service -->
+        <rect x="475" y="30" width="215" height="290" fill="#1e321e" stroke="#7db87d" stroke-width="1.5"/>
+        <rect x="475" y="8" width="72" height="24" fill="#7db87d" rx="2"/>
+        <text x="511" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">service</text>
+        <rect x="489" y="44" width="187" height="76" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="489" y="44" width="187" height="22" fill="#3a7a3a"/>
+        <text x="582" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">BookService</text>
+        <line x1="489" y1="66" x2="676" y2="66" stroke="#555" stroke-width="1"/>
+        <text x="495" y="79" font-size="10" fill="#7db87d">+ findAll(): List</text>
+        <text x="495" y="92" font-size="10" fill="#7db87d">+ search(): List</text>
+        <text x="495" y="105" font-size="10" fill="#7db87d">+ findById(): Book</text>
+        <text x="495" y="118" font-size="10" fill="#bbb">«no attributes»</text>
+        <rect x="489" y="134" width="187" height="80" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="489" y="134" width="187" height="22" fill="#3a7a3a"/>
+        <text x="582" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">OrderService</text>
+        <line x1="489" y1="156" x2="676" y2="156" stroke="#555" stroke-width="1"/>
+        <text x="495" y="169" font-size="10" fill="#7db87d">+ createOrder(): Order</text>
+        <text x="495" y="182" font-size="10" fill="#7db87d">+ calcTotal(): double</text>
+        <text x="495" y="195" font-size="10" fill="#7db87d">+ updateStatus(): void</text>
+        <text x="495" y="211" font-size="10" fill="#bbb">«no attributes»</text>
+        <rect x="489" y="228" width="187" height="68" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="489" y="228" width="187" height="22" fill="#3a7a3a"/>
+        <text x="582" y="243" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">PaymentService</text>
+        <line x1="489" y1="250" x2="676" y2="250" stroke="#555" stroke-width="1"/>
+        <text x="495" y="263" font-size="10" fill="#7db87d">+ pay(): boolean</text>
+        <text x="495" y="276" font-size="10" fill="#7db87d">+ refund(): void</text>
+        <text x="495" y="289" font-size="10" fill="#bbb">«no attributes»</text>
+
+        <!-- dto -->
+        <rect x="715" y="30" width="215" height="270" fill="#261e32" stroke="#c8a8e8" stroke-width="1.5"/>
+        <rect x="715" y="8" width="52" height="24" fill="#c8a8e8" rx="2"/>
+        <text x="741" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">dto</text>
+        <rect x="729" y="44" width="187" height="74" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="729" y="44" width="187" height="22" fill="#6a4a8a"/>
+        <text x="822" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">BookDTO</text>
+        <line x1="729" y1="66" x2="916" y2="66" stroke="#555" stroke-width="1"/>
+        <text x="735" y="79" font-size="10" fill="#c8a8e8">+ bookId: Long</text>
+        <text x="735" y="92" font-size="10" fill="#c8a8e8">+ title: String  + price: double</text>
+        <text x="735" y="105" font-size="10" fill="#bbb">«no methods»</text>
+        <text x="735" y="118" font-size="10" fill="#666">// no costPrice!</text>
+        <rect x="729" y="130" width="187" height="70" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="729" y="130" width="187" height="22" fill="#6a4a8a"/>
+        <text x="822" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">OrderRequestDTO</text>
+        <line x1="729" y1="152" x2="916" y2="152" stroke="#555" stroke-width="1"/>
+        <text x="735" y="165" font-size="10" fill="#c8a8e8">+ items: List</text>
+        <text x="735" y="178" font-size="10" fill="#c8a8e8">+ address: String</text>
+        <text x="735" y="191" font-size="10" fill="#bbb">«no methods»</text>
+        <rect x="729" y="212" width="187" height="68" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="729" y="212" width="187" height="22" fill="#6a4a8a"/>
+        <text x="822" y="227" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">ApiResponseDTO</text>
+        <line x1="729" y1="234" x2="916" y2="234" stroke="#555" stroke-width="1"/>
+        <text x="735" y="247" font-size="10" fill="#c8a8e8">+ status: int  + data: Object</text>
+        <text x="735" y="260" font-size="10" fill="#c8a8e8">+ message: String</text>
+        <text x="735" y="273" font-size="10" fill="#bbb">«no methods»</text>
+
+        <!-- repository -->
+        <rect x="955" y="30" width="278" height="270" fill="#321e1e" stroke="#d89090" stroke-width="1.5"/>
+        <rect x="955" y="8" width="95" height="24" fill="#d89090" rx="2"/>
+        <text x="1002" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">repository</text>
+        <rect x="969" y="44" width="250" height="70" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="969" y="44" width="250" height="22" fill="#7a3a3a"/>
+        <text x="1094" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">BookRepository</text>
+        <line x1="969" y1="66" x2="1219" y2="66" stroke="#555" stroke-width="1"/>
+        <text x="975" y="79" font-size="10" fill="#d89090">+ findByTitle(): List</text>
+        <text x="975" y="92" font-size="10" fill="#d89090">+ findByCategory(): List</text>
+        <text x="975" y="105" font-size="10" fill="#bbb">«no attributes»</text>
+        <rect x="969" y="126" width="250" height="70" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="969" y="126" width="250" height="22" fill="#7a3a3a"/>
+        <text x="1094" y="141" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">OrderRepository</text>
+        <line x1="969" y1="148" x2="1219" y2="148" stroke="#555" stroke-width="1"/>
+        <text x="975" y="161" font-size="10" fill="#d89090">+ findByUser(): List</text>
+        <text x="975" y="174" font-size="10" fill="#d89090">+ findByStatus(): List</text>
+        <text x="975" y="187" font-size="10" fill="#bbb">«no attributes»</text>
+        <rect x="969" y="208" width="250" height="70" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <rect x="969" y="208" width="250" height="22" fill="#7a3a3a"/>
+        <text x="1094" y="223" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">UserRepository</text>
+        <line x1="969" y1="230" x2="1219" y2="230" stroke="#555" stroke-width="1"/>
+        <text x="975" y="243" font-size="10" fill="#d89090">+ findByEmail(): User</text>
+        <text x="975" y="256" font-size="10" fill="#d89090">+ save(): void</text>
+        <text x="975" y="269" font-size="10" fill="#bbb">«no attributes»</text>
+
+        <!-- Arrows -->
+        <line x1="240" y1="150" x2="217" y2="150" stroke="#888" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#dep2)"/>
+        <text x="218" y="145" font-size="10" fill="#666">«use»</text>
+        <line x1="450" y1="145" x2="475" y2="145" stroke="#888" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#dep2)"/>
+        <text x="452" y="140" font-size="10" fill="#666">«use»</text>
+        <line x1="475" y1="165" x2="217" y2="190" stroke="#888" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#dep2)"/>
+        <line x1="690" y1="155" x2="715" y2="155" stroke="#888" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#dep2)"/>
+        <text x="692" y="150" font-size="10" fill="#666">«use»</text>
+        <line x1="930" y1="155" x2="955" y2="155" stroke="#888" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#dep2)"/>
+        <text x="932" y="150" font-size="10" fill="#666">«use»</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- CLASS BS -->
+  <div class="subpage" id="bs-cls">
+    <div style="padding-top:8px;"></div>
+    <div class="sec-label">🔷 Biểu Đồ Lớp – Bán Sách Online</div>
+    <div class="note">
+      <strong>◆ Order → OrderDetail &amp; Cart → CartItem:</strong> xóa cha thì con mất theo &nbsp;|&nbsp;
+      <strong>◇ Category → Book:</strong> xóa danh mục sách vẫn còn &nbsp;|&nbsp;
+      <strong>1 User → 0..* Order · 1 User → 1 Cart</strong>
+    </div>
+    <div class="canvas">
+      <svg width="1060" height="570" viewBox="0 0 1060 570">
+        <defs>
+          <marker id="bs-open" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L11,5 L0,10" fill="none" stroke="#aaa" stroke-width="1.4"/></marker>
+          <marker id="bs-dw" markerWidth="16" markerHeight="12" refX="0" refY="6" orient="auto"><polygon points="0,6 7,0 14,6 7,12" fill="#0f0f1a" stroke="#aaa" stroke-width="1.4"/></marker>
+          <marker id="bs-db" markerWidth="16" markerHeight="12" refX="0" refY="6" orient="auto"><polygon points="0,6 7,0 14,6 7,12" fill="#aaa" stroke="#aaa" stroke-width="1.4"/></marker>
+        </defs>
+
+        <!-- User -->
+        <rect x="10" y="20" width="205" height="140" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="10" y="20" width="205" height="24" fill="#c9a84c"/>
+        <text x="112" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">User</text>
+        <text x="18" y="58" font-size="10" fill="#bbb">- userId: Long</text>
+        <text x="18" y="71" font-size="10" fill="#bbb">- username: String</text>
+        <text x="18" y="84" font-size="10" fill="#bbb">- email: String  - phone: String</text>
+        <text x="18" y="97" font-size="10" fill="#bbb">- role: String</text>
+        <line x1="10" y1="104" x2="215" y2="104" stroke="#555" stroke-width="1"/>
+        <text x="18" y="117" font-size="10" fill="#7ba7c9">+ login(): boolean</text>
+        <text x="18" y="130" font-size="10" fill="#7ba7c9">+ getOrders(): List</text>
+        <text x="18" y="143" font-size="10" fill="#7ba7c9">+ updateProfile(): void</text>
+
+        <!-- Book -->
+        <rect x="400" y="10" width="220" height="150" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="400" y="10" width="220" height="24" fill="#c9a84c"/>
+        <text x="510" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">Book</text>
+        <text x="408" y="48" font-size="10" fill="#bbb">- bookId: Long</text>
+        <text x="408" y="61" font-size="10" fill="#bbb">- title: String  - author: String</text>
+        <text x="408" y="74" font-size="10" fill="#bbb">- price: double  - stock: int</text>
+        <text x="408" y="87" font-size="10" fill="#bbb">- imageUrl: String</text>
+        <line x1="400" y1="94" x2="620" y2="94" stroke="#555" stroke-width="1"/>
+        <text x="408" y="107" font-size="10" fill="#7ba7c9">+ isInStock(): boolean</text>
+        <text x="408" y="120" font-size="10" fill="#7ba7c9">+ reduceStock(): void</text>
+        <text x="408" y="133" font-size="10" fill="#7ba7c9">+ applyDiscount(): double</text>
+
+        <!-- Category -->
+        <rect x="780" y="10" width="210" height="120" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="780" y="10" width="210" height="24" fill="#7db87d"/>
+        <text x="885" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">Category</text>
+        <text x="788" y="48" font-size="10" fill="#bbb">- categoryId: Long</text>
+        <text x="788" y="61" font-size="10" fill="#bbb">- name: String</text>
+        <text x="788" y="74" font-size="10" fill="#bbb">- description: String</text>
+        <line x1="780" y1="81" x2="990" y2="81" stroke="#555" stroke-width="1"/>
+        <text x="788" y="94" font-size="10" fill="#7ba7c9">+ getBooks(): List</text>
+        <text x="788" y="107" font-size="10" fill="#7ba7c9">+ countBooks(): int</text>
+
+        <!-- Order -->
+        <rect x="10" y="290" width="210" height="155" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="10" y="290" width="210" height="24" fill="#c9a84c"/>
+        <text x="115" y="307" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">Order</text>
+        <text x="18" y="328" font-size="10" fill="#bbb">- orderId: Long</text>
+        <text x="18" y="341" font-size="10" fill="#bbb">- orderDate: Date  - status: String</text>
+        <text x="18" y="354" font-size="10" fill="#bbb">- totalAmount: double</text>
+        <text x="18" y="367" font-size="10" fill="#bbb">- address: String</text>
+        <text x="18" y="380" font-size="10" fill="#bbb">- paymentMethod: String</text>
+        <line x1="10" y1="387" x2="220" y2="387" stroke="#555" stroke-width="1"/>
+        <text x="18" y="400" font-size="10" fill="#7ba7c9">+ cancel(): void</text>
+        <text x="18" y="413" font-size="10" fill="#7ba7c9">+ calcTotal(): double</text>
+        <text x="18" y="426" font-size="10" fill="#7ba7c9">+ ship(): void</text>
+
+        <!-- Cart -->
+        <rect x="820" y="270" width="210" height="130" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="820" y="270" width="210" height="24" fill="#7db87d"/>
+        <text x="925" y="287" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">Cart</text>
+        <text x="828" y="308" font-size="10" fill="#bbb">- cartId: Long</text>
+        <text x="828" y="321" font-size="10" fill="#bbb">- createdAt: Date  - totalItems: int</text>
+        <text x="828" y="334" font-size="10" fill="#bbb">- totalPrice: double</text>
+        <line x1="820" y1="341" x2="1030" y2="341" stroke="#555" stroke-width="1"/>
+        <text x="828" y="354" font-size="10" fill="#7ba7c9">+ addItem(): void</text>
+        <text x="828" y="367" font-size="10" fill="#7ba7c9">+ removeItem(): void</text>
+        <text x="828" y="380" font-size="10" fill="#7ba7c9">+ checkout(): Order</text>
+
+        <!-- OrderDetail -->
+        <rect x="285" y="430" width="220" height="115" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="285" y="430" width="220" height="24" fill="#d89090"/>
+        <text x="395" y="447" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">OrderDetail</text>
+        <text x="293" y="468" font-size="10" fill="#bbb">- quantity: int</text>
+        <text x="293" y="481" font-size="10" fill="#bbb">- unitPrice: double</text>
+        <text x="293" y="494" font-size="10" fill="#bbb">- subTotal: double  - discount: double</text>
+        <line x1="285" y1="501" x2="505" y2="501" stroke="#555" stroke-width="1"/>
+        <text x="293" y="514" font-size="10" fill="#7ba7c9">+ calcSubTotal(): double</text>
+        <text x="293" y="527" font-size="10" fill="#7ba7c9">+ applyDiscount(): void</text>
+
+        <!-- CartItem -->
+        <rect x="790" y="440" width="210" height="110" fill="#13131f" stroke="#555" stroke-width="1.5"/>
+        <rect x="790" y="440" width="210" height="24" fill="#d89090"/>
+        <text x="895" y="457" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">CartItem</text>
+        <text x="798" y="478" font-size="10" fill="#bbb">- quantity: int  - addedAt: Date</text>
+        <text x="798" y="491" font-size="10" fill="#bbb">- note: String</text>
+        <line x1="790" y1="498" x2="1000" y2="498" stroke="#555" stroke-width="1"/>
+        <text x="798" y="511" font-size="10" fill="#7ba7c9">+ updateQty(): void</text>
+        <text x="798" y="524" font-size="10" fill="#7ba7c9">+ remove(): void</text>
+
+        <!-- RELATIONS -->
+        <!-- User → Order -->
+        <line x1="115" y1="160" x2="115" y2="290" stroke="#aaa" stroke-width="1.4" marker-end="url(#bs-open)"/>
+        <text x="121" y="225" font-size="10" fill="#c9a84c">1</text>
+        <text x="121" y="285" font-size="10" fill="#c9a84c">0..*</text>
+        <!-- User → Cart -->
+        <line x1="215" y1="90" x2="820" y2="315" stroke="#aaa" stroke-width="1.4" marker-end="url(#bs-open)"/>
+        <text x="430" y="175" font-size="10" fill="#c9a84c">1</text>
+        <text x="805" y="312" font-size="10" fill="#c9a84c">1</text>
+        <!-- Category ◇→ Book -->
+        <line x1="780" y1="55" x2="620" y2="55" stroke="#aaa" stroke-width="1.4" marker-start="url(#bs-dw)" marker-end="url(#bs-open)"/>
+        <text x="760" y="48" font-size="10" fill="#c9a84c">1</text>
+        <text x="612" y="48" font-size="10" fill="#c9a84c">0..*</text>
+        <!-- Order ◆→ OrderDetail -->
+        <line x1="160" y1="445" x2="285" y2="475" stroke="#aaa" stroke-width="1.4" marker-start="url(#bs-db)" marker-end="url(#bs-open)"/>
+        <text x="163" y="442" font-size="10" fill="#c9a84c">1</text>
+        <text x="270" y="473" font-size="10" fill="#c9a84c">1..*</text>
+        <!-- OrderDetail → Book -->
+        <line x1="465" y1="430" x2="500" y2="160" stroke="#aaa" stroke-width="1.4" marker-end="url(#bs-open)"/>
+        <text x="472" y="295" font-size="10" fill="#c9a84c">1..*</text>
+        <text x="472" y="165" font-size="10" fill="#c9a84c">1</text>
+        <!-- Cart ◆→ CartItem -->
+        <line x1="925" y1="400" x2="895" y2="440" stroke="#aaa" stroke-width="1.4" marker-start="url(#bs-db)" marker-end="url(#bs-open)"/>
+        <text x="932" y="420" font-size="10" fill="#c9a84c">1</text>
+        <text x="898" y="438" font-size="10" fill="#c9a84c">0..*</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <div class="leg"><svg width="46" height="14"><line x1="0" y1="7" x2="34" y2="7" stroke="#aaa" stroke-width="1.4"/><path d="M26,3 L36,7 L26,11" fill="none" stroke="#aaa" stroke-width="1.4"/></svg>Association</div>
+      <div class="leg"><svg width="52" height="14"><polygon points="0,7 6,1 12,7 6,13" fill="#0f0f1a" stroke="#aaa" stroke-width="1.4"/><line x1="12" y1="7" x2="46" y2="7" stroke="#aaa" stroke-width="1.4"/><path d="M37,3 L47,7 L37,11" fill="none" stroke="#aaa" stroke-width="1.4"/></svg>Aggregation ◇</div>
+      <div class="leg"><svg width="52" height="14"><polygon points="0,7 6,1 12,7 6,13" fill="#aaa" stroke="#aaa" stroke-width="1.4"/><line x1="12" y1="7" x2="46" y2="7" stroke="#aaa" stroke-width="1.4"/><path d="M37,3 L47,7 L37,11" fill="none" stroke="#aaa" stroke-width="1.4"/></svg>Composition ◆</div>
+    </div>
+  </div>
+
+  <!-- DEPLOYMENT BS -->
+  <div class="subpage" id="bs-dep">
+    <div style="padding-top:8px;"></div>
+    <div class="sec-label">🖥️ Biểu Đồ Triển Khai – Bán Sách Online</div>
+    <div class="note">
+      Hệ thống eCommerce — kiến trúc <strong>4 tầng</strong> chuẩn: Client → Firewall → Web Server (React/Nginx) → App Server (Spring Boot) → DB Server (MySQL). Tích hợp <strong>Payment Gateway</strong> bên ngoài qua HTTPS/API.
+    </div>
+    <div class="canvas">
+      <svg width="1060" height="520" viewBox="0 0 1060 520">
+        <defs>
+          <marker id="dep-arr3" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#888" stroke-width="1.3"/></marker>
+        </defs>
+
+        <!-- Client Browser -->
+        <rect x="10" y="60" width="155" height="130" fill="#1e2a3a" stroke="#7ba7c9" stroke-width="2" rx="4"/>
+        <rect x="10" y="60" width="155" height="28" fill="#3a5a7a" rx="4"/>
+        <text x="87" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">«device»</text>
+        <text x="87" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#7ba7c9">Customer PC</text>
+        <rect x="24" y="100" width="127" height="26" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="87" y="118" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7ba7c9">Web Browser</text>
+        <rect x="24" y="138" width="127" height="38" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="87" y="153" text-anchor="middle" font-size="10" fill="#bbb">«artifact»</text>
+        <text x="87" y="166" text-anchor="middle" font-size="10" fill="#7db87d">React SPA bundle</text>
+
+        <!-- Mobile -->
+        <rect x="10" y="240" width="155" height="110" fill="#1e2a3a" stroke="#7ba7c9" stroke-width="2" rx="4"/>
+        <rect x="10" y="240" width="155" height="28" fill="#3a5a7a" rx="4"/>
+        <text x="87" y="252" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">«device»</text>
+        <text x="87" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="#7ba7c9">Mobile App</text>
+        <rect x="24" y="280" width="127" height="26" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="87" y="298" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7ba7c9">Android / iOS</text>
+        <rect x="24" y="318" width="127" height="24" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="87" y="334" text-anchor="middle" font-size="10" fill="#7db87d">bansach-app.apk</text>
+
+        <!-- Firewall -->
+        <rect x="195" y="130" width="80" height="120" fill="#2a1e1e" stroke="#d89090" stroke-width="2" rx="4"/>
+        <text x="235" y="155" text-anchor="middle" font-size="10" font-weight="700" fill="#d89090">«device»</text>
+        <text x="235" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#d89090">Firewall</text>
+        <text x="235" y="196" text-anchor="middle" font-size="20">🔥</text>
+        <text x="235" y="220" text-anchor="middle" font-size="9" fill="#888">WAF / SSL</text>
+        <text x="235" y="233" text-anchor="middle" font-size="9" fill="#888">Termination</text>
+
+        <!-- Web Server Nginx -->
+        <rect x="305" y="40" width="220" height="240" fill="#1e2a3a" stroke="#7ba7c9" stroke-width="2" rx="4"/>
+        <rect x="305" y="40" width="220" height="28" fill="#3a5a7a" rx="4"/>
+        <text x="415" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">«server»  Web Server</text>
+        <rect x="319" y="80" width="192" height="32" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="415" y="91" text-anchor="middle" font-size="10" fill="#bbb">«executionEnvironment»</text>
+        <text x="415" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7ba7c9">Nginx : 80 / 443</text>
+        <rect x="319" y="124" width="192" height="36" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="415" y="139" text-anchor="middle" font-size="10" fill="#bbb">«artifact»</text>
+        <text x="415" y="152" text-anchor="middle" font-size="10" fill="#7db87d">bansach-frontend.zip</text>
+        <text x="415" y="164" text-anchor="middle" font-size="9" fill="#666">React build /dist</text>
+        <rect x="319" y="172" width="192" height="48" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="415" y="186" text-anchor="middle" font-size="10" fill="#bbb">«component»</text>
+        <text x="415" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#7ba7c9">Static File Server</text>
+        <text x="415" y="212" text-anchor="middle" font-size="10" fill="#aaa">Reverse Proxy → :8080</text>
+        <rect x="319" y="232" width="192" height="36" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="415" y="246" text-anchor="middle" font-size="10" fill="#bbb">«component»</text>
+        <text x="415" y="259" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7ba7c9">SSL Certificate</text>
+
+        <!-- App Server -->
+        <rect x="555" y="20" width="250" height="380" fill="#1e321e" stroke="#7db87d" stroke-width="2" rx="4"/>
+        <rect x="555" y="20" width="250" height="28" fill="#3a7a3a" rx="4"/>
+        <text x="680" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">«server»  Application Server</text>
+        <rect x="569" y="60" width="222" height="34" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="680" y="74" text-anchor="middle" font-size="10" fill="#bbb">«executionEnvironment»</text>
+        <text x="680" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7db87d">Spring Boot : 8080</text>
+        <rect x="569" y="106" width="222" height="60" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="680" y="120" text-anchor="middle" font-size="10" fill="#bbb">«component»  REST API Layer</text>
+        <text x="680" y="133" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7ba7c9">BookController</text>
+        <text x="680" y="146" text-anchor="middle" font-size="10" fill="#aaa">OrderController · CartController</text>
+        <text x="680" y="159" text-anchor="middle" font-size="10" fill="#aaa">UserController</text>
+        <rect x="569" y="178" width="222" height="60" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="680" y="192" text-anchor="middle" font-size="10" fill="#bbb">«component»  Business Logic</text>
+        <text x="680" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="#7db87d">BookService · OrderService</text>
+        <text x="680" y="218" text-anchor="middle" font-size="10" fill="#aaa">CartService · PaymentService</text>
+        <text x="680" y="231" text-anchor="middle" font-size="10" fill="#aaa">UserService</text>
+        <rect x="569" y="250" width="222" height="50" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="680" y="264" text-anchor="middle" font-size="10" fill="#bbb">«component»  Data Access</text>
+        <text x="680" y="277" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d89090">BookRepo · OrderRepo · UserRepo</text>
+        <text x="680" y="290" text-anchor="middle" font-size="10" fill="#aaa">CartRepo · CategoryRepo</text>
+        <rect x="569" y="312" width="222" height="34" fill="#1e2a3a" stroke="#7ba7c9" stroke-width="1"/>
+        <text x="680" y="326" text-anchor="middle" font-size="10" fill="#888">«executionEnvironment»</text>
+        <text x="680" y="339" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7ba7c9">JPA / Hibernate</text>
+        <rect x="569" y="358" width="222" height="30" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="680" y="371" text-anchor="middle" font-size="10" fill="#bbb">«artifact»</text>
+        <text x="680" y="383" text-anchor="middle" font-size="10" fill="#7db87d">bansach-api.jar</text>
+
+        <!-- DB Server -->
+        <rect x="830" y="50" width="210" height="250" fill="#321e1e" stroke="#d89090" stroke-width="2" rx="4"/>
+        <rect x="830" y="50" width="210" height="28" fill="#7a3a3a" rx="4"/>
+        <text x="935" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">«server»  DB Server</text>
+        <rect x="844" y="90" width="182" height="60" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="935" y="104" text-anchor="middle" font-size="10" fill="#bbb">«executionEnvironment»</text>
+        <text x="935" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#d89090">MySQL 8.0 : 3306</text>
+        <text x="935" y="130" text-anchor="middle" font-size="10" fill="#666">Replica: 3307</text>
+        <text x="935" y="143" text-anchor="middle" font-size="9" fill="#555">(Master-Slave)</text>
+        <rect x="844" y="162" width="182" height="30" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="935" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d89090">bansach_db</text>
+        <rect x="844" y="204" width="182" height="84" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="935" y="218" text-anchor="middle" font-size="10" fill="#bbb">Tables:</text>
+        <text x="935" y="231" text-anchor="middle" font-size="10" fill="#aaa">users · books · categories</text>
+        <text x="935" y="244" text-anchor="middle" font-size="10" fill="#aaa">orders · order_detail</text>
+        <text x="935" y="257" text-anchor="middle" font-size="10" fill="#aaa">cart · cart_item</text>
+        <text x="935" y="270" text-anchor="middle" font-size="10" fill="#aaa">payments</text>
+
+        <!-- Payment Gateway (external) -->
+        <rect x="830" y="340" width="210" height="100" fill="#261e32" stroke="#c8a8e8" stroke-width="2" rx="4" stroke-dasharray="6,3"/>
+        <rect x="830" y="340" width="210" height="28" fill="#3a2a5a" rx="4"/>
+        <text x="935" y="352" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">«external system»</text>
+        <text x="935" y="364" text-anchor="middle" font-size="11" font-weight="700" fill="#c8a8e8">Payment Gateway</text>
+        <rect x="844" y="380" width="182" height="48" fill="#13131f" stroke="#555" stroke-width="1.2"/>
+        <text x="935" y="394" text-anchor="middle" font-size="10" fill="#c8a8e8">VNPay / Stripe</text>
+        <text x="935" y="407" text-anchor="middle" font-size="10" fill="#888">HTTPS REST API</text>
+        <text x="935" y="420" text-anchor="middle" font-size="9" fill="#666">Webhook Callback</text>
+
+        <!-- CONNECTIONS -->
+        <!-- Client → Firewall -->
+        <line x1="165" y1="125" x2="195" y2="175" stroke="#7ba7c9" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#dep-arr3)"/>
+        <text x="135" y="155" font-size="9" fill="#7ba7c9">HTTPS</text>
+        <line x1="165" y1="295" x2="195" y2="240" stroke="#7ba7c9" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#dep-arr3)"/>
+        <!-- Firewall → Nginx -->
+        <line x1="275" y1="190" x2="305" y2="160" stroke="#d89090" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#dep-arr3)"/>
+        <!-- Nginx → App -->
+        <line x1="525" y1="160" x2="555" y2="160" stroke="#7db87d" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#dep-arr3)"/>
+        <text x="530" y="152" font-size="9" fill="#7db87d">HTTP Proxy</text>
+        <!-- App → DB -->
+        <line x1="805" y1="200" x2="830" y2="200" stroke="#d89090" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#dep-arr3)"/>
+        <text x="808" y="192" font-size="9" fill="#d89090">JDBC</text>
+        <!-- App → Payment -->
+        <line x1="720" y1="400" x2="830" y2="390" stroke="#c8a8e8" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#dep-arr3)"/>
+        <text x="732" y="392" font-size="9" fill="#c8a8e8">REST/HTTPS</text>
+
+        <!-- Layer labels -->
+        <text x="87" y="480" text-anchor="middle" font-size="11" fill="#666">Client</text>
+        <text x="235" y="480" text-anchor="middle" font-size="11" fill="#666">Security</text>
+        <text x="415" y="480" text-anchor="middle" font-size="11" fill="#666">Web Layer</text>
+        <text x="680" y="480" text-anchor="middle" font-size="11" fill="#666">App Layer</text>
+        <text x="935" y="480" text-anchor="middle" font-size="11" fill="#666">Data / External</text>
+        <line x1="10" y1="490" x2="1050" y2="490" stroke="#2a2a3e" stroke-width="1" stroke-dasharray="4,4"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<script>
+function swMain(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+}
+function swSub(sys,sub){
+  const subs=['pkg','cls','dep'];
+  subs.forEach(s=>{
+    const el=document.getElementById(sys+'-'+s);
+    const tab=document.getElementById(sys+'-tab-'+s);
+    if(el) el.classList.remove('active');
+    if(tab) tab.classList.remove('active');
+  });
+  const el=document.getElementById(sys+'-'+sub);
+  const tab=document.getElementById(sys+'-tab-'+sub);
+  if(el) el.classList.add('active');
+  if(tab) tab.classList.add('active');
+}
+</script>
+</body>
+</html>
